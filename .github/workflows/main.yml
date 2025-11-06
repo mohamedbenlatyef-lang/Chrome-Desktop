@@ -1,0 +1,23 @@
+name: Chrome Desktop
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-desktop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: إعداد البيئة
+        run: |
+          sudo apt update
+          sudo apt install -y xfce4 xfce4-goodies tightvncserver wget curl
+          wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt install -y ./google-chrome-stable_current_amd64.deb
+          vncserver :1
+      - name: تنزيل LocalXpose وتشغيل النفق
+        run: |
+          curl -s https://api.localxpose.io/api/v2/downloads/linux/amd64 -o lx
+          chmod +x lx
+          ./lx authtoken BeR0WvLQz16UCgMOWrPjMvMz5cetzuCQz9YDr4et
+          ./lx tunnel tcp --port 5901
